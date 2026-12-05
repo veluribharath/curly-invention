@@ -48,7 +48,7 @@ class TitleDetailsScreen extends ConsumerWidget {
       );
     }
 
-    final design = context.reel.design;
+    final design = context.reel.design.layout;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -122,7 +122,7 @@ class TitleDetailsScreen extends ConsumerWidget {
   static double _backdropHeight(AppDesign design) => switch (design) {
     AppDesign.classic => 220,
     AppDesign.marquee => 300,
-    AppDesign.aura => 260,
+    AppDesign.aura || AppDesign.mist || AppDesign.nocturne || AppDesign.bloom => 260,
     AppDesign.pop => 240,
   };
 
@@ -150,7 +150,7 @@ class _Header extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final reel = context.reel;
-    switch (reel.design) {
+    switch (reel.design.layout) {
       case AppDesign.classic:
         break;
       // A program note: credits caption, serif title, genres in gold.
@@ -197,6 +197,9 @@ class _Header extends StatelessWidget {
         );
       // Centered and quiet: a floating poster over the backdrop.
       case AppDesign.aura:
+      case AppDesign.mist:
+      case AppDesign.nocturne:
+      case AppDesign.bloom:
         return Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: Column(

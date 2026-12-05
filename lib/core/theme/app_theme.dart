@@ -18,6 +18,9 @@ class AppTheme {
     AppDesign.classic => _classic(brightness),
     AppDesign.marquee => marqueeTheme(brightness),
     AppDesign.aura => auraTheme(brightness),
+    AppDesign.mist => auraTheme(brightness, AuraRecipe.mist),
+    AppDesign.nocturne => auraTheme(brightness, AuraRecipe.nocturne),
+    AppDesign.bloom => auraTheme(brightness, AuraRecipe.bloom),
     AppDesign.pop => popTheme(brightness),
   };
 

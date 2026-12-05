@@ -106,7 +106,11 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
             ),
           DecoratedBox(
             decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _scrim(design)),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: _scrim(design.layout),
+              ),
             ),
           ),
           SafeArea(
@@ -128,7 +132,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
   static List<Color> _scrim(AppDesign design) => switch (design) {
     AppDesign.classic => const [Color(0xCC000000), Color(0x99000000), Color(0xEE000000)],
     AppDesign.marquee => const [Color(0xF00B0A08), Color(0xB30B0A08), Color(0xFA0B0A08)],
-    AppDesign.aura => const [Color(0x99000000), Color(0x66000000), Color(0xE6000000)],
+    AppDesign.aura ||
+    AppDesign.mist ||
+    AppDesign.nocturne ||
+    AppDesign.bloom => const [Color(0x99000000), Color(0x66000000), Color(0xE6000000)],
     AppDesign.pop => const [Color(0xE6130E22), Color(0xA62A1458), Color(0xF5130E22)],
   };
 
@@ -274,7 +281,7 @@ class ReelCard extends ConsumerWidget {
     final override = ref.watch(clipOverrideProvider(card.id)).value;
     final textTheme = Theme.of(context).textTheme;
     final onWatchlist = entry?.onWatchlist ?? false;
-    final design = context.reel.design;
+    final design = context.reel.design.layout;
 
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
@@ -426,7 +433,10 @@ class ReelCard extends ConsumerWidget {
 TextStyle? _titleStyle(TextTheme textTheme, AppDesign design) => switch (design) {
   AppDesign.classic => textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, color: Colors.white),
   AppDesign.marquee => textTheme.headlineLarge?.copyWith(color: Colors.white, height: 1.05),
-  AppDesign.aura => textTheme.headlineMedium?.copyWith(color: Colors.white, height: 1.1),
+  AppDesign.aura ||
+  AppDesign.mist ||
+  AppDesign.nocturne ||
+  AppDesign.bloom => textTheme.headlineMedium?.copyWith(color: Colors.white, height: 1.1),
   AppDesign.pop => textTheme.headlineLarge?.copyWith(color: Colors.white, height: 0.95),
 };
 
@@ -442,7 +452,7 @@ class _Reason extends StatelessWidget {
     final theme = Theme.of(context);
     final reel = context.reel;
     final style = theme.textTheme.bodyMedium;
-    switch (reel.design) {
+    switch (reel.design.layout) {
       case AppDesign.classic:
         return Text(
           text,
@@ -460,6 +470,9 @@ class _Reason extends StatelessWidget {
           ),
         );
       case AppDesign.aura:
+      case AppDesign.mist:
+      case AppDesign.nocturne:
+      case AppDesign.bloom:
         return ClipRRect(
           borderRadius: BorderRadius.circular(99),
           child: BackdropFilter(
@@ -528,7 +541,7 @@ class _ReelAction extends StatelessWidget {
     final reel = context.reel;
     final labelStyle = theme.textTheme.labelSmall;
     final scheme = theme.colorScheme;
-    switch (reel.design) {
+    switch (reel.design.layout) {
       case AppDesign.classic:
         final color = selected ? scheme.primary : Colors.white;
         return Expanded(
@@ -570,6 +583,9 @@ class _ReelAction extends StatelessWidget {
           ),
         );
       case AppDesign.aura:
+      case AppDesign.mist:
+      case AppDesign.nocturne:
+      case AppDesign.bloom:
         return Expanded(
           child: PressScale(
             child: GestureDetector(

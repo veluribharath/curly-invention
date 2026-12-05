@@ -13,6 +13,21 @@ enum AppDesign {
     'Calm, glassy, light',
     'Frosted glass, soft depth and squircle shapes, big quiet titles, with springy, native-feeling motion.',
   ),
+  mist(
+    'Mist',
+    'Aura, warm and airy',
+    "Aura's glass and calm in daylight tones: warm sand, sage and terracotta, soft serif titles and unhurried fades.",
+  ),
+  nocturne(
+    'Nocturne',
+    'Aura after dark',
+    'Midnight navy with sky-blue light, glass cards with hairline edges and a soft glow, crisp Inter type, quick and precise.',
+  ),
+  bloom(
+    'Bloom',
+    'Aura, warm and expressive',
+    'Sunset coral and rose, extra-round shapes, bold grotesque titles, a floating tab bar and playful springs.',
+  ),
   pop(
     'Pop',
     'Loud, graphic, playful',
@@ -24,6 +39,14 @@ enum AppDesign {
   final String description;
 
   const AppDesign(this.label, this.tagline, this.description);
+
+  /// The design whose layouts this one uses. Mist, Nocturne and Bloom are
+  /// variations on Aura: same layouts, their own colors, type, shapes and
+  /// motion.
+  AppDesign get layout => switch (this) {
+    mist || nocturne || bloom => aura,
+    _ => this,
+  };
 
   /// The design named [name], or null for an unknown or empty name.
   static AppDesign? tryParse(String? name) {

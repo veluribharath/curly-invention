@@ -22,13 +22,16 @@ class SectionHeader extends StatelessWidget {
     final textTheme = theme.textTheme;
     final scheme = theme.colorScheme;
     final reel = context.reel;
-    final Widget label = switch (reel.design) {
+    final Widget label = switch (reel.design.layout) {
       AppDesign.classic => Text(title, style: textTheme.titleMedium),
       AppDesign.marquee => Text(
         title.toUpperCase(),
         style: textTheme.labelMedium?.copyWith(color: scheme.primary, letterSpacing: 2.2, fontWeight: FontWeight.w700),
       ),
-      AppDesign.aura => Text(title, style: textTheme.titleLarge?.copyWith(fontSize: 21, letterSpacing: -0.5)),
+      AppDesign.aura ||
+      AppDesign.mist ||
+      AppDesign.nocturne ||
+      AppDesign.bloom => Text(title, style: textTheme.titleLarge?.copyWith(fontSize: 21, letterSpacing: -0.5)),
       AppDesign.pop => DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -52,7 +55,7 @@ class SectionHeader extends StatelessWidget {
     };
     return Row(
       children: [
-        if (reel.design == AppDesign.marquee) ...[
+        if (reel.design.layout == AppDesign.marquee) ...[
           label,
           const SizedBox(width: 12),
           Expanded(child: Divider(color: scheme.primary.withValues(alpha: 0.35))),
@@ -79,7 +82,7 @@ class Eyebrow extends StatelessWidget {
     final theme = Theme.of(context);
     final reel = context.reel;
     final style = theme.textTheme.labelSmall;
-    return switch (reel.design) {
+    return switch (reel.design.layout) {
       AppDesign.marquee => Text(
         text.toUpperCase(),
         style: style?.copyWith(color: color ?? theme.colorScheme.primary, letterSpacing: 2, fontSize: 10.5),
@@ -189,8 +192,8 @@ class HeroButton extends StatelessWidget {
     final reel = context.reel;
     final scheme = Theme.of(context).colorScheme;
     final button = FilledButton.icon(icon: icon, label: Text(label), onPressed: onPressed);
-    final Widget styled = switch (reel.design) {
-      AppDesign.aura => DecoratedBox(
+    final Widget styled = switch (reel.design.layout) {
+      AppDesign.aura || AppDesign.mist || AppDesign.nocturne || AppDesign.bloom => DecoratedBox(
         decoration: ShapeDecoration(
           gradient: reel.accentGradient,
           shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
@@ -236,7 +239,7 @@ class IconBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final reel = context.reel;
     final scheme = Theme.of(context).colorScheme;
-    return switch (reel.design) {
+    return switch (reel.design.layout) {
       AppDesign.classic => Icon(icon, size: size, color: scheme.outline),
       AppDesign.marquee => Container(
         width: size * 1.8,
@@ -247,7 +250,7 @@ class IconBadge extends StatelessWidget {
         ),
         child: Icon(icon, size: size * 0.7, color: scheme.primary),
       ),
-      AppDesign.aura => Container(
+      AppDesign.aura || AppDesign.mist || AppDesign.nocturne || AppDesign.bloom => Container(
         width: size * 1.8,
         height: size * 1.8,
         decoration: ShapeDecoration(

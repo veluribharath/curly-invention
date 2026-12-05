@@ -87,7 +87,7 @@ class _Stats extends StatelessWidget {
     final textTheme = theme.textTheme;
     final scheme = theme.colorScheme;
     final reel = context.reel;
-    switch (reel.design) {
+    switch (reel.design.layout) {
       case AppDesign.classic:
         return Row(
           children: [for (final (value, label) in stats) _Stat(value: value, label: label)],
@@ -126,8 +126,11 @@ class _Stats extends StatelessWidget {
           ),
         );
       case AppDesign.aura:
+      case AppDesign.mist:
+      case AppDesign.nocturne:
+      case AppDesign.bloom:
       case AppDesign.pop:
-        final pop = reel.design == AppDesign.pop;
+        final pop = reel.design.layout == AppDesign.pop;
         final fills = pop
             ? [reel.highlight, scheme.secondary, scheme.primaryContainer, scheme.surfaceContainer]
             : [null, scheme.surfaceContainerLow, scheme.surfaceContainerLow, scheme.surfaceContainerLow];

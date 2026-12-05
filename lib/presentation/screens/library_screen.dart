@@ -175,7 +175,7 @@ List<Widget> libraryBanners(BuildContext context, WidgetRef ref, LibraryQuery qu
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: ReelSurface(
         color: scheme.secondaryContainer,
-        radius: context.reel.design == AppDesign.classic ? 12 : null,
+        radius: context.reel.design.layout == AppDesign.classic ? 12 : null,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         onTap: () => ref.read(libraryViewProvider.notifier).update((q) => q.copyWith(onMyServicesOnly: true)),
         child: Row(

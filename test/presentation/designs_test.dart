@@ -93,7 +93,7 @@ void main() {
     expect(styleOf(tester).design, AppDesign.classic);
 
     await tapTab(tester, 3);
-    for (final design in [AppDesign.marquee, AppDesign.aura, AppDesign.pop]) {
+    for (final design in AppDesign.values.skip(1)) {
       final card = find.descendant(of: find.byType(DesignPicker), matching: find.text(design.label));
       await tester.dragUntilVisible(
         card,

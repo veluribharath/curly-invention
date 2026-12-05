@@ -5,64 +5,363 @@ import 'package:reel/core/theme/app_design.dart';
 import 'package:reel/core/theme/app_theme.dart';
 import 'package:reel/core/theme/reel_style.dart';
 
-/// Aura: calm and native-feeling. Grouped grey backgrounds with white cards
-/// (true black at night), frosted glass bars, squircle corners, soft depth,
-/// Manrope in heavy, tight large titles, and Cupertino-style springs.
-ThemeData auraTheme(Brightness brightness) {
+/// One brightness of an Aura-family palette.
+class AuraTones {
+  final Color surface;
+  final Color card;
+  final Color high;
+  final Color highest;
+  final Color ink;
+  final Color muted;
+  final Color outline;
+  final Color outlineVariant;
+  final Color accent;
+  final Color onAccent;
+  final Color accentContainer;
+  final Color onAccentContainer;
+  final Color highlight;
+  final Color onHighlight;
+
+  /// Switches that are on.
+  final Color go;
+
+  const AuraTones({
+    required this.surface,
+    required this.card,
+    required this.high,
+    required this.highest,
+    required this.ink,
+    required this.muted,
+    required this.outline,
+    required this.outlineVariant,
+    required this.accent,
+    required this.onAccent,
+    required this.accentContainer,
+    required this.onAccentContainer,
+    required this.highlight,
+    required this.onHighlight,
+    required this.go,
+  });
+}
+
+/// The Aura family: calm, glassy and native-feeling, with the same layouts.
+/// A recipe sets what makes each one its own: palette, type, shapes and
+/// motion.
+class AuraRecipe {
+  final AppDesign design;
+  final Color seed;
+  final AuraTones light;
+  final AuraTones dark;
+  final List<Color> gradient;
+  final String displayFamily;
+  final String bodyFamily;
+  final FontWeight displayWeight;
+  final double displayTracking;
+  final double controlRadius;
+  final double cardRadius;
+  final double posterRadius;
+  final double clipRadius;
+
+  /// Hairline edges on cards and posters, like light catching glass.
+  final bool glassEdge;
+
+  /// Shadows tinted with the accent instead of black.
+  final bool glow;
+  final NavStyle nav;
+  final PageTransitionsBuilder transitions;
+  final Duration motion;
+  final Curve curve;
+  final double pressScale;
+
+  const AuraRecipe({
+    required this.design,
+    required this.seed,
+    required this.light,
+    required this.dark,
+    required this.gradient,
+    this.displayFamily = 'Manrope',
+    this.bodyFamily = 'Manrope',
+    this.displayWeight = FontWeight.w800,
+    this.displayTracking = -0.7,
+    this.controlRadius = 16,
+    this.cardRadius = 22,
+    this.posterRadius = 14,
+    this.clipRadius = 24,
+    this.glassEdge = false,
+    this.glow = false,
+    this.nav = NavStyle.glass,
+    this.transitions = const CupertinoPageTransitionsBuilder(),
+    this.motion = const Duration(milliseconds: 380),
+    this.curve = Curves.easeOutQuart,
+    this.pressScale = 0.95,
+  });
+
+  /// Aura: grouped grey with white cards (true black at night), indigo and
+  /// pink, Manrope large titles, squircles and Cupertino springs.
+  static const aura = AuraRecipe(
+    design: AppDesign.aura,
+    seed: Color(0xFF5E5CE6),
+    gradient: [Color(0xFF6E6BFF), Color(0xFFB45CFF), Color(0xFFFF6482)],
+    light: AuraTones(
+      surface: Color(0xFFF2F2F7),
+      card: Colors.white,
+      high: Color(0xFFE5E5EA),
+      highest: Color(0xFFD9D9DF),
+      ink: Color(0xFF0B0B0F),
+      muted: Color(0xFF6C6C72),
+      outline: Color(0xFFAEAEB2),
+      outlineVariant: Color(0xFFE0E0E5),
+      accent: Color(0xFF5450E0),
+      onAccent: Colors.white,
+      accentContainer: Color(0xFFE6E5FF),
+      onAccentContainer: Color(0xFF1C1A6B),
+      highlight: Color(0xFFD1173F),
+      onHighlight: Colors.white,
+      go: Color(0xFF248A3D),
+    ),
+    dark: AuraTones(
+      surface: Colors.black,
+      card: Color(0xFF1C1C1E),
+      high: Color(0xFF2C2C2E),
+      highest: Color(0xFF3A3A3C),
+      ink: Color(0xFFF5F5F7),
+      muted: Color(0xFF98989F),
+      outline: Color(0xFF636366),
+      outlineVariant: Color(0xFF2C2C2E),
+      accent: Color(0xFF8E8BFF),
+      onAccent: Color(0xFF0B0A33),
+      accentContainer: Color(0xFF2B2A5C),
+      onAccentContainer: Color(0xFFE2E1FF),
+      highlight: Color(0xFFFF6482),
+      onHighlight: Color(0xFF2A0010),
+      go: Color(0xFF30D158),
+    ),
+  );
+
+  /// Mist: Aura in daylight tones. Warm sand and paper, sage and terracotta,
+  /// Fraunces titles softened over Manrope, rounder corners, slower fades.
+  static const mist = AuraRecipe(
+    design: AppDesign.mist,
+    seed: Color(0xFF3F6F5E),
+    gradient: [Color(0xFF3F7F68), Color(0xFF8C7A4E), Color(0xFFC0603F)],
+    displayFamily: 'Fraunces',
+    displayWeight: FontWeight.w600,
+    displayTracking: -0.3,
+    controlRadius: 18,
+    cardRadius: 26,
+    posterRadius: 16,
+    clipRadius: 28,
+    transitions: FadeForwardsPageTransitionsBuilder(),
+    motion: Duration(milliseconds: 460),
+    curve: Curves.easeOutCubic,
+    pressScale: 0.96,
+    light: AuraTones(
+      surface: Color(0xFFF6F2EC),
+      card: Color(0xFFFFFDF9),
+      high: Color(0xFFEDE6DC),
+      highest: Color(0xFFE3DACD),
+      ink: Color(0xFF1F1B16),
+      muted: Color(0xFF675E54),
+      outline: Color(0xFFA89E91),
+      outlineVariant: Color(0xFFE6DED2),
+      accent: Color(0xFF3F6F5E),
+      onAccent: Colors.white,
+      accentContainer: Color(0xFFDCE9E2),
+      onAccentContainer: Color(0xFF15322A),
+      highlight: Color(0xFFB5482E),
+      onHighlight: Colors.white,
+      go: Color(0xFF4E8A6E),
+    ),
+    dark: AuraTones(
+      surface: Color(0xFF151412),
+      card: Color(0xFF201E1B),
+      high: Color(0xFF2B2825),
+      highest: Color(0xFF37332F),
+      ink: Color(0xFFF2EEE8),
+      muted: Color(0xFFA79F95),
+      outline: Color(0xFF6E675F),
+      outlineVariant: Color(0xFF2B2825),
+      accent: Color(0xFF9CC9B4),
+      onAccent: Color(0xFF0F2A20),
+      accentContainer: Color(0xFF274036),
+      onAccentContainer: Color(0xFFD2EBDF),
+      highlight: Color(0xFFF0A08A),
+      onHighlight: Color(0xFF3A1206),
+      go: Color(0xFF5FA884),
+    ),
+  );
+
+  /// Nocturne: Aura after dark. Midnight navy, sky-blue accent with a
+  /// lavender second, glass cards with hairline edges and an accent glow,
+  /// Inter throughout, quick and precise.
+  static const nocturne = AuraRecipe(
+    design: AppDesign.nocturne,
+    seed: Color(0xFF0369A1),
+    gradient: [Color(0xFF0284C7), Color(0xFF6366F1), Color(0xFFA855F7)],
+    displayFamily: 'Inter',
+    bodyFamily: 'Inter',
+    displayWeight: FontWeight.w700,
+    displayTracking: -0.9,
+    controlRadius: 14,
+    cardRadius: 20,
+    posterRadius: 12,
+    clipRadius: 22,
+    glassEdge: true,
+    glow: true,
+    motion: Duration(milliseconds: 320),
+    curve: Curves.easeOutCubic,
+    pressScale: 0.97,
+    light: AuraTones(
+      surface: Color(0xFFEEF1FA),
+      card: Colors.white,
+      high: Color(0xFFE1E6F3),
+      highest: Color(0xFFD3DAEC),
+      ink: Color(0xFF0B1020),
+      muted: Color(0xFF555E7A),
+      outline: Color(0xFF9AA3BD),
+      outlineVariant: Color(0xFFDCE2F0),
+      accent: Color(0xFF0369A1),
+      onAccent: Colors.white,
+      accentContainer: Color(0xFFD6ECFA),
+      onAccentContainer: Color(0xFF062A40),
+      highlight: Color(0xFF6D28D9),
+      onHighlight: Colors.white,
+      go: Color(0xFF0E9F6E),
+    ),
+    dark: AuraTones(
+      surface: Color(0xFF070A14),
+      card: Color(0xFF111827),
+      high: Color(0xFF1A2236),
+      highest: Color(0xFF253049),
+      ink: Color(0xFFEEF2FF),
+      muted: Color(0xFF9AA4BF),
+      outline: Color(0xFF5B6683),
+      outlineVariant: Color(0xFF1C2438),
+      accent: Color(0xFF7DD3FC),
+      onAccent: Color(0xFF04202E),
+      accentContainer: Color(0xFF123247),
+      onAccentContainer: Color(0xFFCDEBFF),
+      highlight: Color(0xFFC4B5FD),
+      onHighlight: Color(0xFF1E1240),
+      go: Color(0xFF10B981),
+    ),
+  );
+
+  /// Bloom: Aura warm and expressive. Sunset coral and rose, extra-round
+  /// shapes, Bricolage Grotesque titles, a floating tab bar and springs that
+  /// overshoot a little.
+  static const bloom = AuraRecipe(
+    design: AppDesign.bloom,
+    seed: Color(0xFFC2410C),
+    gradient: [Color(0xFFF05A28), Color(0xFFE6337A), Color(0xFF9333EA)],
+    displayFamily: 'BricolageGrotesque',
+    displayWeight: FontWeight.w800,
+    displayTracking: -0.6,
+    controlRadius: 22,
+    cardRadius: 30,
+    posterRadius: 20,
+    clipRadius: 32,
+    nav: NavStyle.floating,
+    transitions: ZoomPageTransitionsBuilder(),
+    motion: Duration(milliseconds: 480),
+    curve: Curves.easeOutBack,
+    pressScale: 0.93,
+    light: AuraTones(
+      surface: Color(0xFFFFF5EF),
+      card: Colors.white,
+      high: Color(0xFFFCE6DA),
+      highest: Color(0xFFF7D6C4),
+      ink: Color(0xFF2A1410),
+      muted: Color(0xFF74554B),
+      outline: Color(0xFFB8978B),
+      outlineVariant: Color(0xFFF2DCD0),
+      accent: Color(0xFFC2410C),
+      onAccent: Colors.white,
+      accentContainer: Color(0xFFFFE1D2),
+      onAccentContainer: Color(0xFF5A1A05),
+      highlight: Color(0xFFBE185D),
+      onHighlight: Colors.white,
+      go: Color(0xFF16A34A),
+    ),
+    dark: AuraTones(
+      surface: Color(0xFF1A0F0C),
+      card: Color(0xFF271714),
+      high: Color(0xFF33201B),
+      highest: Color(0xFF412A23),
+      ink: Color(0xFFFFF1EA),
+      muted: Color(0xFFC4A79C),
+      outline: Color(0xFF7D635A),
+      outlineVariant: Color(0xFF3A2620),
+      accent: Color(0xFFFF9A6B),
+      onAccent: Color(0xFF3A1203),
+      accentContainer: Color(0xFF5A2611),
+      onAccentContainer: Color(0xFFFFDCCB),
+      highlight: Color(0xFFF9A8D4),
+      onHighlight: Color(0xFF4A0F2C),
+      go: Color(0xFF22C55E),
+    ),
+  );
+}
+
+/// Aura and its variations: grouped backgrounds with cards, frosted glass
+/// bars, squircle corners, soft depth and native-feeling motion, dressed by
+/// [recipe].
+ThemeData auraTheme(Brightness brightness, [AuraRecipe recipe = AuraRecipe.aura]) {
   final dark = brightness == Brightness.dark;
-  final ink = dark ? const Color(0xFFF5F5F7) : const Color(0xFF0B0B0F);
-  final indigo = dark ? const Color(0xFF8E8BFF) : const Color(0xFF5450E0);
-  final pink = dark ? const Color(0xFFFF6482) : const Color(0xFFD1173F);
-  final card = dark ? const Color(0xFF1C1C1E) : Colors.white;
+  final t = dark ? recipe.dark : recipe.light;
+  final ink = t.ink;
+  final indigo = t.accent;
+  final pink = t.highlight;
+  final card = t.card;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: const Color(0xFF5E5CE6),
+        seedColor: recipe.seed,
         brightness: brightness,
         dynamicSchemeVariant: DynamicSchemeVariant.neutral,
       ).copyWith(
         primary: indigo,
-        onPrimary: dark ? const Color(0xFF0B0A33) : Colors.white,
-        primaryContainer: dark ? const Color(0xFF2B2A5C) : const Color(0xFFE6E5FF),
-        onPrimaryContainer: dark ? const Color(0xFFE2E1FF) : const Color(0xFF1C1A6B),
+        onPrimary: t.onAccent,
+        primaryContainer: t.accentContainer,
+        onPrimaryContainer: t.onAccentContainer,
         secondary: pink,
-        onSecondary: dark ? const Color(0xFF2A0010) : Colors.white,
-        secondaryContainer: dark ? const Color(0xFF2C2C2E) : const Color(0xFFE9E9EF),
+        onSecondary: t.onHighlight,
+        secondaryContainer: t.high,
         onSecondaryContainer: ink,
-        tertiary: dark ? const Color(0xFF30D158) : const Color(0xFF248A3D),
+        tertiary: t.go,
         onTertiary: Colors.white,
-        surface: dark ? Colors.black : const Color(0xFFF2F2F7),
+        surface: t.surface,
         onSurface: ink,
-        onSurfaceVariant: dark ? const Color(0xFF98989F) : const Color(0xFF6C6C72),
-        surfaceContainerLowest: dark ? Colors.black : Colors.white,
+        onSurfaceVariant: t.muted,
+        surfaceContainerLowest: dark ? t.surface : card,
         surfaceContainerLow: card,
-        surfaceContainer: dark ? const Color(0xFF1C1C1E) : Colors.white,
-        surfaceContainerHigh: dark ? const Color(0xFF2C2C2E) : const Color(0xFFE5E5EA),
-        surfaceContainerHighest: dark ? const Color(0xFF3A3A3C) : const Color(0xFFD9D9DF),
-        outline: dark ? const Color(0xFF636366) : const Color(0xFFAEAEB2),
-        outlineVariant: dark ? const Color(0xFF2C2C2E) : const Color(0xFFE0E0E5),
+        surfaceContainer: card,
+        surfaceContainerHigh: t.high,
+        surfaceContainerHighest: t.highest,
+        outline: t.outline,
+        outlineVariant: t.outlineVariant,
         inverseSurface: ink,
-        onInverseSurface: dark ? Colors.black : Colors.white,
+        onInverseSurface: t.surface,
       );
   final textTheme = designTextTheme(
     brightness: brightness,
-    display: 'Manrope',
-    body: 'Manrope',
-    displayWeight: FontWeight.w800,
-    displayTracking: -0.7,
+    display: recipe.displayFamily,
+    body: recipe.bodyFamily,
+    displayWeight: recipe.displayWeight,
+    displayTracking: recipe.displayTracking,
     titleWeight: FontWeight.w700,
     bodyWeight: FontWeight.w500,
     labelWeight: FontWeight.w700,
     labelTracking: 0,
   ).apply(bodyColor: ink, displayColor: ink);
   final text = localized(textTheme);
-  const squircle = RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
+  final squircle = RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(recipe.controlRadius));
   final buttonText = text.labelLarge?.copyWith(fontSize: 15);
   const buttonPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 15);
 
   return ThemeData(
     colorScheme: scheme,
     brightness: brightness,
-    fontFamily: 'Manrope',
+    fontFamily: recipe.bodyFamily,
     textTheme: textTheme,
     scaffoldBackgroundColor: scheme.surface,
     canvasColor: scheme.surface,
@@ -118,7 +417,7 @@ ThemeData auraTheme(Brightness brightness) {
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(squircle),
+        shape: WidgetStatePropertyAll(squircle),
         side: const WidgetStatePropertyAll(BorderSide.none),
         backgroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected) ? card : scheme.surfaceContainerHigh,
@@ -144,7 +443,7 @@ ThemeData auraTheme(Brightness brightness) {
     cardTheme: CardThemeData(
       color: card,
       elevation: 0,
-      shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.circular(22))),
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(recipe.cardRadius)),
     ),
     listTileTheme: ListTileThemeData(
       iconColor: indigo,
@@ -153,7 +452,7 @@ ThemeData auraTheme(Brightness brightness) {
     searchBarTheme: SearchBarThemeData(
       elevation: const WidgetStatePropertyAll(0),
       backgroundColor: WidgetStatePropertyAll(scheme.surfaceContainerHigh),
-      shape: const WidgetStatePropertyAll(squircle),
+      shape: WidgetStatePropertyAll(squircle),
       textStyle: WidgetStatePropertyAll(text.bodyLarge),
       constraints: const BoxConstraints(minHeight: 48),
     ),
@@ -179,23 +478,27 @@ ThemeData auraTheme(Brightness brightness) {
       behavior: SnackBarBehavior.floating,
       shape: squircle,
       backgroundColor: scheme.inverseSurface,
-      actionTextColor: dark ? const Color(0xFF5450E0) : const Color(0xFF8E8BFF),
+      actionTextColor: (dark ? recipe.light : recipe.dark).accent,
     ),
-    pageTransitionsTheme: allPlatforms(const CupertinoPageTransitionsBuilder()),
+    pageTransitionsTheme: allPlatforms(recipe.transitions),
     extensions: [
       ReelStyle(
-        design: AppDesign.aura,
-        posterRadius: 14,
-        cardRadius: 22,
-        clipRadius: 24,
-        borderWidth: 0,
-        borderColor: Colors.transparent,
+        design: recipe.design,
+        posterRadius: recipe.posterRadius,
+        cardRadius: recipe.cardRadius,
+        clipRadius: recipe.clipRadius,
+        borderWidth: recipe.glassEdge ? 0.8 : 0,
+        borderColor: recipe.glassEdge
+            ? (dark ? Colors.white.withValues(alpha: 0.10) : Colors.black.withValues(alpha: 0.07))
+            : Colors.transparent,
         hardShadow: Offset.zero,
         hardShadowColor: Colors.transparent,
         softShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: dark ? 0.5 : 0.10),
-            blurRadius: 24,
+            color: (recipe.glow ? indigo : Colors.black).withValues(
+              alpha: recipe.glow ? (dark ? 0.16 : 0.14) : (dark ? 0.5 : 0.10),
+            ),
+            blurRadius: recipe.glow ? 32 : 24,
             offset: const Offset(0, 10),
           ),
           BoxShadow(
@@ -205,18 +508,14 @@ ThemeData auraTheme(Brightness brightness) {
           ),
         ],
         highlight: pink,
-        onHighlight: dark ? const Color(0xFF2A0010) : Colors.white,
-        accentGradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF6E6BFF), Color(0xFFB45CFF), Color(0xFFFF6482)],
-        ),
+        onHighlight: t.onHighlight,
+        accentGradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: recipe.gradient),
         capsLabels: false,
-        nav: NavStyle.glass,
-        motion: const Duration(milliseconds: 380),
-        curve: Curves.easeOutQuart,
-        pressScale: 0.95,
-        displayFamily: 'Manrope',
+        nav: recipe.nav,
+        motion: recipe.motion,
+        curve: recipe.curve,
+        pressScale: recipe.pressScale,
+        displayFamily: recipe.displayFamily,
       ),
     ],
   );
